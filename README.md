@@ -1,40 +1,29 @@
-# Call from Afar · Arts opportunity directory
+# Call from Afar · Which details survive a smaller screen?
 
-This project explores how artists could browse grants and open calls on screens of different sizes. Dates, opportunity types and locations are stored with sample entries.
+I wanted an artist browsing open calls on a phone to answer a practical question quickly. Is there still time to apply? This Artenda-inspired directory makes the cost of simplifying a table unusually easy to see.
 
-The directory was inspired by Artenda. Its design starts with a common decision for an artist looking through open calls, whether an opportunity is worth reading in detail before the deadline passes.
+## One grant in two layouts
 
-## Can an artist make the same decision on a phone?
+| [Desktop row](src/Table.js) | [Mobile row](src/TableMobile.js) |
+|---|---|
+| Oct 21 2022 · N/A · Craft Research Fund Project Grant · Grant · The USA | Craft Research Fund Project Grant |
 
-Imagine a grant listing with a long title, a city and a deadline tomorrow. A desktop table makes several opportunities easy to scan at once. A narrow screen forces a decision about which details stay visible. Dropping the location might save space while making the opportunity impossible to assess.
+The narrow row gives the title room but hides the deadline. Expanding it opens shared sample text about an Amsterdam residency, even for this grant. The first change I would make is to keep the title and deadline together and draw the expanded details from the same record.
 
-Use a single listing as the unit of comparison.
+[App.js](src/App.js) mounts both views. The [CSS breakpoints](src/index.css) overlap at exactly **725 px**, where both hide rules apply. That creates a specific boundary to inspect in the browser.
 
-| Detail | Desktop question | Mobile question |
-|---|---|---|
-| Title | Can two similar opportunities be distinguished? | Does the full title remain discoverable? |
-| Deadline | Is the date associated with the correct row? | Is the date still adjacent to its title? |
-| Location | Can the reader spot an eligibility constraint? | Does the location disappear on narrow screens? |
+This snapshot supports browsing historical samples. Filtering, live data and eligibility checks belong to the original roadmap. The listings are unsuitable for application decisions.
 
-## Implementation
-
-[App.js](src/App.js) renders [the desktop table](src/Table.js) and [the mobile table](src/TableMobile.js). Inspect one sample grant in both components to see which details survive the smaller layout.
-
-Start the client, open the directory at desktop width and narrow the viewport. Check that dates and names still refer to the same row and that a long title remains readable.
-
-## Run locally
+<details>
+<summary>Compare the layouts locally</summary>
 
 ```sh
 npm ci && npm start
 ```
 
-## Prototype scope
+Find the same listing at 726, 725 and 724 CSS pixels. Compare the visible title, deadline and expanded description at each width. Inspect computed styles at 725 px to check the effect of the overlapping media queries.
 
-The repository contains a static directory prototype. Its sample deadlines are historical. The original database and filtering plans should be treated as design work.
-
-## A practical next step
-
-Capture the same long listing in both layouts and annotate which information is preserved. Before connecting a live directory, define a shared record shape for the two views. That would make it easier to detect stale or mismatched entries.
+</details>
 
 [Product roadmap (archive)](https://github.com/thechenyuzhang/call-from-afar/blob/780a5418fb5cf685e8141750c09902d0e39fc64c/README.md)
 
